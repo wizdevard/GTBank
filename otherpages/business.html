@@ -5,6 +5,560 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Business | GTBank</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Desktop Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section - Responsive */
+        .hero {
+            background: #fff;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .hero-wrapper {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-content {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #e65c00;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #cc5200;
+        }
+
+        .btn-primary::after {
+            content: '→';
+            font-size: 18px;
+        }
+
+        /* Desktop Hero Layout */
+        @media (min-width: 768px) {
+            .hero-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                min-height: 400px;
+            }
+
+            .hero-image {
+                height: 100%;
+                order: 2;
+            }
+
+            .hero-content {
+                text-align: left;
+                padding: 60px;
+                order: 1;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        /* Dropdown Section */
+        .dropdown-section {
+            background: #fff;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            background: #fff;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dropdown-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .dropdown-icon {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-section.active .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Content Sections - Responsive Grid */
+        .content-section {
+            background: #fff;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .section-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+                align-items: start;
+            }
+
+            .content-section:nth-child(even) .section-grid {
+                direction: rtl;
+            }
+
+            .content-section:nth-child(even) .section-content {
+                direction: ltr;
+            }
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        @media (min-width: 768px) {
+            .section-header h2 {
+                font-size: 32px;
+            }
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 768px) {
+            .section-header p {
+                font-size: 16px;
+            }
+        }
+
+        /* Link List */
+        .link-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .link-item {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .link-item a {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            color: #e65c00;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .link-item a::before {
+            content: '›';
+            margin-right: 15px;
+            font-size: 24px;
+            color: #e65c00;
+            font-weight: 300;
+        }
+
+        .link-item a:hover {
+            color: #cc5200;
+            padding-left: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .link-item a {
+                font-size: 17px;
+            }
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #e65c00;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #cc5200;
+            transform: translateX(5px);
+        }
+
+        .cta-button::after {
+            content: '→';
+            font-size: 16px;
+        }
+
+        /* International Trade Image */
+        .trade-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        @media (min-width: 768px) {
+            .trade-image {
+                height: 300px;
+                margin: 30px 0;
+            }
+        }
+
+        /* Solutions Section - Responsive Grid */
+        .solutions-section {
+            background: #fff;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .solutions-section h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 700;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 768px) {
+            .solutions-section h2 {
+                font-size: 28px;
+                margin-bottom: 40px;
+            }
+
+            .solutions-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        .solution-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .solution-card {
+                padding: 40px 30px;
+                margin-bottom: 0;
+            }
+
+            .solution-card:hover {
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        .solution-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: #fff5f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .solution-card h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .solution-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .solution-card p {
+                font-size: 15px;
+            }
+        }
+
+        .solution-card .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .solution-card .btn-primary {
+                width: auto;
+                padding: 15px 40px;
+            }
+        }
+
+        /* Footer Dropdowns - Responsive */
+        .footer-dropdowns {
+            background: #fff;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-dropdowns {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                max-width: 1200px;
+                margin: 40px auto;
+                border: 1px solid #eee;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+        }
+
+        .footer-dropdown {
+            border-bottom: 1px solid #eee;
+        }
+
+        @media (min-width: 768px) {
+            .footer-dropdown {
+                border-bottom: none;
+                border-right: 1px solid #eee;
+            }
+
+            .footer-dropdown:last-child {
+                border-right: none;
+            }
+        }
+
+        .footer-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .footer-dropdown-header {
+                padding: 30px 20px;
+                justify-content: center;
+            }
+
+            .footer-dropdown-header:hover {
+                background: #f9f9f9;
+            }
+        }
+
+        .footer-dropdown-header span {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        @media (min-width: 768px) {
+            .footer-dropdown-header span {
+                font-size: 15px;
+            }
+        }
+
+        .footer-dropdown-icon {
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-dropdown-icon {
+                display: none;
+            }
+        }
+
+        /* Chat Button */
+        .chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #e65c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(230, 92, 0, 0.3);
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        @media (min-width: 768px) {
+            .chat-button {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+                bottom: 30px;
+                right: 30px;
+            }
+        }
+
+        .chat-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Section Image for Desktop */
+        .section-image {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .section-image {
+                display: block;
+                width: 100%;
+                height: 100%;
+                min-height: 400px;
+                object-fit: cover;
+                border-radius: 8px;
+            }
+
+            .image-wrapper {
+                position: relative;
+                overflow: hidden;
+                border-radius: 8px;
+            }
+        }
+
+        /* Hide mobile-only elements on desktop */
+        @media (min-width: 768px) {
+            .mobile-only {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .desktop-only {
+                display: none;
+            }
+        }
+    </style>
     <link rel="shortcut icon" href="../images/GTCO.svg" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -61,7 +615,7 @@
                         <i class="bi bi-chevron-compact-down"></i>
                     </li>
                     <li>Locate<i class="bi bi-chevron-compact-down"></i></li>
-                    <li>Media</li>
+                    <li><a href="./media.html" style="text-decoration: none; color: inherit;">Media</a></li>
                     <li>Help Centre</li>
                     <li>Security</li>
                     <li><i class="bi bi-search search"></i></li>
@@ -108,7 +662,7 @@
 
 
                 <li class="business-wrapper">
-                    <a href="" class="business">Business</a>
+                    <a href="./business.html" class="business">Business</a>
                     <div class="mega-dropdown">
                         <div class="mega-left">
                             <ul>
@@ -128,7 +682,7 @@
                     </div>
                 </li>
                 <li class="about-wrapper">
-                    <a href="" class="about">About us</a>
+                    <a href="./about.html" class="about">About us</a>
                     <div class="mega-dropdown">
                         <div class="mega-left">
                             <ul>
@@ -153,7 +707,221 @@
         </nav>
     </header>
 
-    <section class="personal-sect">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-wrapper">
+            <img src="../images/imgi_53_placeholder-banner-07.png" alt="Business professional"
+                class="hero-image">
+            <div class="hero-content">
+                <h1>Simple banking solutions for your business</h1>
+                <p>Whatever your business or its size, we have what it takes to help you grow.</p>
+                <a href="#" class="btn-primary">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Accounts Dropdown -->
+    <div class="dropdown-section">
+        <div class="dropdown-header" onclick="this.parentElement.classList.toggle('active')">
+            <h2>Business Accounts</h2>
+            <div class="dropdown-icon">⌄</div>
+        </div>
+    </div>
+
+    <!-- Business Accounts Content -->
+    <section class="content-section">
+        <div class="section-grid">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2>Business Accounts</h2>
+                    <p>Whether you are just starting up or looking to grow your business, we have the account that works
+                        just right for you</p>
+                </div>
+
+                <ul class="link-list">
+                    <li class="link-item"><a href="#">Current Account</a></li>
+                    <li class="link-item"><a href="#">The GT Business Account</a></li>
+                    <li class="link-item"><a href="#">Domiciliary Accounts</a></li>
+                    <li class="link-item"><a href="#">GTMax Account</a></li>
+                </ul>
+
+                <a href="#" class="cta-button">All Business Accounts</a>
+            </div>
+            <div class="image-wrapper desktop-only">
+                <img src="../images/imgi_1_BizAcct.jpg" alt="Business meeting"
+                    class="section-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Cards Content -->
+    <section class="content-section">
+        <div class="section-grid">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2>Corporate Cards</h2>
+                    <p>Whether its facilitating your travels or handling your transactions, our Corporate Cards are the
+                        perfect companion for your business.</p>
+                </div>
+
+                <ul class="link-list">
+                    <li class="link-item"><a href="#">Corporate Naira Cards</a></li>
+                    <li class="link-item"><a href="#">Corporate Dollar Cards</a></li>
+                    <li class="link-item"><a href="#">Compare Cards</a></li>
+                    <li class="link-item"><a href="#">Sole Proprietorship Utility Card</a></li>
+                </ul>
+
+                <a href="#" class="cta-button">All Corporate Cards</a>
+            </div>
+            <div class="image-wrapper desktop-only">
+                <img src="../images/imgi_24_PrivateBanking_content-row.jpg" alt="Corporate cards"
+                    class="section-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Loans & Advances Content -->
+    <section class="content-section">
+        <div class="section-grid">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2>Loans & Advances</h2>
+                    <p>Get the right financing for your business from our term loans and business facilities.</p>
+                </div>
+
+                <ul class="link-list">
+                    <li class="link-item"><a href="#">Term Loans</a></li>
+                    <li class="link-item"><a href="#">SME Invoice Discounting Finance (SME IDF)</a></li>
+                    <li class="link-item"><a href="#">Overdraft</a></li>
+                    <li class="link-item"><a href="#">Revolving Credit</a></li>
+                </ul>
+
+                <a href="#" class="cta-button">All Loans & Advances</a>
+            </div>
+            <div class="image-wrapper desktop-only">
+                <img src="../images/imgi_3_business_loan.jpg" alt="Business finance"
+                    class="section-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Services Content -->
+    <section class="content-section">
+        <div class="section-grid">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2>Business Services</h2>
+                    <p>Let's take care of your Business.</p>
+                </div>
+
+                <ul class="link-list">
+                    <li class="link-item"><a href="#">Automated Payment System (GAPS)</a></li>
+                    <li class="link-item"><a href="#">All e-Business Services</a></li>
+                    <li class="link-item"><a href="#">Other Services</a></li>
+                </ul>
+
+                <a href="#" class="cta-button">All Business Services</a>
+            </div>
+            <div class="image-wrapper desktop-only">
+                <img src="../images/imgi_4_Bizservices.jpg" alt="Business services"
+                    class="section-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- International Trade -->
+    <section class="content-section">
+        <div class="section-grid">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2>International Trade</h2>
+                    <p>At Guaranty Trust Bank Limited, we have the products and services to help you do business in the
+                        growing global trade market.</p>
+                </div>
+
+                <img src="../images/imgi_54_International_Trade.jpg" alt="International Trade"
+                    class="trade-image mobile-only">
+
+                <a href="#" class="cta-button">All International Trade Services</a>
+            </div>
+            <div class="image-wrapper desktop-only">
+                <img src="../images/imgi_54_International_Trade.jpg" alt="International Trade"
+                    class="section-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions By Business Type -->
+    <section class="solutions-section">
+        <h2>Solutions By Business Type</h2>
+        <div class="solutions-grid">
+            <div class="solution-card">
+                <div class="solution-icon">🏪</div>
+                <h3>SME Banking</h3>
+                <p>At Guaranty Trust Bank Limited we don't just bank small businesses, we connect you to all the
+                    resources that you need to grow.</p>
+                <a href="#" class="btn-primary">Learn More</a>
+            </div>
+            <!-- Additional cards can be added here for desktop -->
+            <div class="solution-card desktop-only">
+                <div class="solution-icon">🏢</div>
+                <h3>Corporate Banking</h3>
+                <p>Tailored solutions for large enterprises with complex banking needs and international operations.</p>
+                <a href="#" class="btn-primary">Learn More</a>
+            </div>
+            <div class="solution-card desktop-only">
+                <div class="solution-icon">🚀</div>
+                <h3>Startups</h3>
+                <p>Specialized banking packages for new businesses with flexible terms and growth support.</p>
+                <a href="#" class="btn-primary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- <section class="personal-sect">
         <img src="../images/imgi_53_placeholder-banner-07.png" alt="">
         <div class="personal-card">
             <h1>Simple banking <br> solutions for your <br> business</h1>
@@ -223,7 +991,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
 
 
@@ -258,7 +1026,7 @@
 
 
 
-    <section class="accounts-section">
+    <!-- <section class="accounts-section">
         <div class="accounts-wrapper">
 
             <h2 class="accounts-title">Accounts</h2>
@@ -606,7 +1374,7 @@
             <div><img src="../images/imgi_24_PrivateBanking_content-row.jpg" alt=""></div>
             <div><a href="">See What Sets Us Apart</a></div>
         </div>
-    </section>
+    </section> -->
 
 
 

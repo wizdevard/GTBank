@@ -534,12 +534,11 @@
     right: 50px;
 }
 
-.personal-sect {
+/* .personal-sect {
     position: relative;
     background-size: cover;
     height: 60vh;
     overflow: hidden;
-    /* margin-bottom: 70px; */
     width: 100%;
 }
 
@@ -549,10 +548,9 @@
     height: 100%;
     object-fit: cover;
     display: block;
-}
+} */
 
-.personal-card {
-    /* border: 2px solid blue; */
+/* .personal-card {
     width: 450px;
     height: 300px;
     padding: 30px;
@@ -584,26 +582,23 @@
     font-weight: 600;
     font-size: 1.2em;
     box-shadow: 0px 0px 2px 1px grey;
-}
+} */
 
-.personal-card a:hover .fa-arrow-right {
+/* .personal-card a:hover .fa-arrow-right {
     transform: translateX(10px);
     transition: all 1s ease;
-    /* animation-name: icon;
-    animation-duration: 1s; */
+    animation-duration: 1s; 
 }
 
 .personal-card a,
 .personal-card2 a:hover {
     background-color: #aa3f06;
     ;
-}
+} */
 
-.personal-card2 {
-    /* top: 50%; */
+/* .personal-card2 {
     padding: 30px;
     display: none;
-    /* position: absolute; */
 }
 
 .personal-card2 a {
@@ -704,11 +699,10 @@
     .account-accordion {
         display: block;
     }
-}
+} */
 
 
-/* SECTION HOLDER */
-.accounts-section {
+/* .accounts-section {
     width: 100%;
     padding: clamp(40px, 6vw, 80px) 16px;
     background: white;
@@ -717,16 +711,12 @@
 
 
 
-/* CONTENT WIDTH CONTROL */
 .accounts-wrapper {
     max-width: 520px;
-    /* controls where it stops on large screens */
     margin: 0 auto;
-    /* centers it */
 }
 
 
-/* HEADINGS */
 .accounts-title {
     font-size: clamp(22px, 3vw, 26px);
     font-weight: 700;
@@ -740,16 +730,14 @@
     line-height: 1.5;
 }
 
-/* LIST */
 .accounts-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
     margin-bottom: 26px;
-}
+} */
 
-/* EACH BLOCK */
-.account-item {
+/* .account-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -765,19 +753,17 @@
 
     background: #fff;
     transition: all 0.25s ease;
-}
+} */
 
-.account-item:hover {
-    /* border-color: #8b1c1c; */
+/* .account-item:hover {
     background: #fafafa;
 }
 
 .account-item .arrow {
     font-size: 20px;
-}
+} */
 
-/* BUTTON */
-.see-all-btn, .private-wrapper div a {
+/* .see-all-btn, .private-wrapper div a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -789,10 +775,9 @@
 
     font-weight: 600;
     font-size: 15px;
-    /* border-radius: 4px; */
-}
+} */
 
-.see-all-btn:hover {
+/* .see-all-btn:hover {
     opacity: 0.9;
 }
 
@@ -861,7 +846,7 @@
         align-items: start;
         gap: 2em;
     }
-}
+} */
 
 
 
@@ -1181,7 +1166,6 @@
     gap: 2em;
     justify-content: center;
     padding: 20px;
-    /* align-items: center; */
 }
 
 .number a {
